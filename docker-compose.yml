@@ -1,0 +1,30 @@
+version: "3.8"
+
+services:
+  notes-app:
+    build: .
+    container_name: notes-management
+    ports:
+      - "8080:80"
+    depends_on:
+      - mysql
+    networks:
+      - notes-network
+    restart: always
+
+  mysql:
+    image: mysql:8.0
+    container_name: notes-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: notesdb
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - notes-network
+
+volumes:
+  mysql-data:
+
+networks:
+  notes-network:
